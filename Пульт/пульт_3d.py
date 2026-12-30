@@ -59,6 +59,7 @@ from spotty_sim import model as M  # noqa: E402  (генератор URDF, то�
 PAGE = os.path.join(HERE, "пульт_3d.html")
 ASM = os.path.join(HERE, "сборка_stl.json")          # куда какая деталь (сборка_stl.py)
 STL_ZIP = os.path.join(ROOT, "SpotPupPi (Spotmini) - 3638679 - part 1 of 2.zip")
+STL_DIR = os.path.join(ROOT, "stl", "V2_SpotPupPi", "files")   # те же детали россыпью, лежат в репозитории
 
 # Файлы, из которых собирается trace. Если любой новее бинаря — симуляция
 # считает СТАРУЮ прошивку, и страница обязана это показать.
@@ -176,7 +177,7 @@ def mesh_assembly():
     """Сборка внешнего вида + проверка, что архив STL на месте."""
     with open(ASM, encoding="utf-8") as f:
         asm = json.load(f)
-    asm["zip_ok"] = os.path.exists(CFG["stl_zip"])
+    asm["zip_ok"] = os.path.exists(CFG["stl_zip"]) or os.path.isdir(STL_DIR)
     asm["zip_path"] = CFG["stl_zip"]
     return asm
 
@@ -188,6 +189,10 @@ def mesh_stl(name):
     if name not in allowed:
         raise KeyError("детали нет в сборке: %s" % name)
     path = CFG["stl_zip"]
+    if not os.path.exists(path):
+        # архива нет — берём деталь из папки stl/ в репозитории
+        with open(os.path.join(STL_DIR, name), "rb") as f:
+            return f.read()
     if path not in _ZIP:
         _ZIP[path] = zipfile.ZipFile(path)
     asm_dir = mesh_assembly().get("zip_dir", "files/")
@@ -498,7 +503,8 @@ def main():
 
     print("  модель:     %s" % (CFG["urdf"] or "URDF из model.py по геометрии прошивки"))
     print("  детали:     %s" % (CFG["stl_zip"] if os.path.exists(CFG["stl_zip"])
-                                  else "архив STL не найден — собака будет схемой"))
+                                  else STL_DIR if os.path.isdir(STL_DIR)
+                                  else "STL не найдены — собака будет схемой"))
     host = "0.0.0.0" if a.lan else "127.0.0.1"
     srv = ThreadingHTTPServer((host, a.port), H)
     url = "http://127.0.0.1:%d/" % a.port

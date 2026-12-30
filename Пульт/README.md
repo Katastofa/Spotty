@@ -118,7 +118,7 @@
 | `code\gait_test\…`, `code\spotty_config.h` | прошивка: пределы, каналы, геометрия |
 | `code\sim\spotty_sim\` | мост к прошивке и генератор URDF (тот же, что у PyBullet) |
 | `code\sim\bin\trace.exe` | траектории суставов из настоящей прошивки (Windows) |
-| `SpotPupPi (Spotmini) - 3638679 - part 1 of 2.zip` в корне | STL деталей, читаются прямо из архива |
+| `stl/V2_SpotPupPi/files/` (или архив `SpotPupPi … part 1 of 2.zip` в корне, если он есть) | STL деталей, читаются прямо из архива |
 
 Если прошивка новее `trace.exe`, пульт покажет предупреждение.
 Пересборка: `code\hostcheck\crossbuild.sh trace ../sim/bin` (нужен mingw-w64).

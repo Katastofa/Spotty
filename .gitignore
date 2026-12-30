@@ -24,11 +24,9 @@ desktop.ini
 __pycache__/
 *.pyc
 
-# large media and third-party models: kept outside git
-*.mp4
+# large source models: kept outside git
 *.blend
 *.blend1
-*.stl
 *.step
 *.3mf
 
