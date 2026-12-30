@@ -32,3 +32,6 @@ __pycache__/
 *.step
 *.3mf
 
+
+# local Wi-Fi credentials
+spotty_wifi_local.h
